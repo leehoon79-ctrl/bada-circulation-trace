@@ -1,0 +1,1 @@
+- [Zod codegen compatibility](zod-codegen-compat.md) — OpenAPI integer schemas may generate zod.int(), unavailable in the pinned Zod 3.x runtime.

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "폐어구 재활용 이력 추적"
+description = "폐어구 제품의 QR 코드를 스캔해 수거부터 최종 검증까지 전주기 이력과 재활용·ESG 정보를 확인하는 모바일 웹 앱입니다."
+version = "1.0.0"
+id = "artifacts/recycling-trace"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22536
+
+[services.development]
+run = "pnpm --filter @workspace/recycling-trace run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/recycling-trace", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/recycling-trace/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22536"
+BASE_PATH = "/"

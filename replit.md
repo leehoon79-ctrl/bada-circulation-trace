@@ -1,6 +1,6 @@
-# [Project name]
+# 바다순환 — 폐어구 재활용 이력 추적
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+폐어구 QR 코드를 스캔해 수거부터 최종 검증까지 전주기 재활용 이력과 ESG 정보를 확인하는 모바일 웹 앱입니다.
 
 ## Run & Operate
 
@@ -22,23 +22,31 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/recycling-trace/src/` — 한글 모바일 웹 화면과 QR 스캐너
+- `artifacts/api-server/src/routes/recycling.ts` — 제품·이력·현황 API
+- `lib/db/src/schema/recycling.ts` — PostgreSQL 제품/8단계 이력 스키마
+- `lib/db/src/seed.ts` — 30개 샘플 제품과 240개 단계 시드
+- `lib/api-spec/openapi.yaml` — 재활용 도메인 API 계약의 원본
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- QR 코드는 제품의 고유 식별자이며, 제품 상세 조회 시 8단계 이력을 별도 테이블에서 조합합니다.
+- QR 카메라 인식은 브라우저에서 `html5-qrcode`를 사용하고, 권한 거부·지원 불가 상황에는 수동 입력을 제공합니다.
+- 재활용 요약과 목록은 생성된 API 훅을 통해 PostgreSQL 데이터와 연결합니다.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- 카메라 QR 스캔과 코드 직접 입력
+- 제품 기본정보, 검증 완료 상태, 재활용률, ESG 인증 요약
+- 수거·운반·선별·세척·파쇄·재생원료화·가공·최종 검증의 수직 타임라인
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- 모든 화면 텍스트와 UI는 한글로 표시합니다.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- API 계약을 변경하면 `pnpm --filter @workspace/api-spec run codegen`을 먼저 실행해야 합니다.
 
 ## Pointers
 
