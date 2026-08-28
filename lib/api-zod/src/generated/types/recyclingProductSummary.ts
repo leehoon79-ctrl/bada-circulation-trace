@@ -5,12 +5,16 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { RecyclingProductSummaryVerificationStatus } from './recyclingProductSummaryVerificationStatus';
 
 export interface RecyclingProductSummary {
   id: number;
   qrCode: string;
   productName: string;
   material: string;
+  productLot: string;
+  materialBatch: string;
+  verificationStatus: RecyclingProductSummaryVerificationStatus;
   finalWeightKg: number;
   recyclingRate: number;
   verified: boolean;

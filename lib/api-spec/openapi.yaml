@@ -99,6 +99,13 @@ components:
           type: string
         material:
           type: string
+        productLot:
+          type: string
+        materialBatch:
+          type: string
+        verificationStatus:
+          type: string
+          enum: [verified, hold, unverified]
         finalWeightKg:
           type: number
         recyclingRate:
@@ -114,6 +121,9 @@ components:
         - qrCode
         - productName
         - material
+        - productLot
+        - materialBatch
+        - verificationStatus
         - finalWeightKg
         - recyclingRate
         - verified
@@ -162,6 +172,10 @@ components:
           type: string
         sourceRegion:
           type: string
+        productLot:
+          type: string
+        materialBatch:
+          type: string
         initialWeightKg:
           type: number
         finalWeightKg:
@@ -170,10 +184,23 @@ components:
           type: number
         verified:
           type: boolean
+        verificationStatus:
+          type: string
+          enum: [verified, hold, unverified]
         verifiedAt:
           type: string
         verificationAgency:
           type: string
+        verificationMessage:
+          type: string
+        missingItems:
+          type: array
+          items:
+            type: string
+        anomalyStage:
+          type: ["string", "null"]
+        anomalyMessage:
+          type: ["string", "null"]
         esgCertifications:
           type: array
           items:
@@ -189,12 +216,19 @@ components:
         - material
         - sourceType
         - sourceRegion
+        - productLot
+        - materialBatch
         - initialWeightKg
         - finalWeightKg
         - recyclingRate
         - verified
+        - verificationStatus
         - verifiedAt
         - verificationAgency
+        - verificationMessage
+        - missingItems
+        - anomalyStage
+        - anomalyMessage
         - esgCertifications
         - stages
     RecyclingSummary:

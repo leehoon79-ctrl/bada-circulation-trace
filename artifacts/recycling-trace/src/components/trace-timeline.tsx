@@ -1,4 +1,5 @@
-import { Check, Circle, MapPin, Scale, UserRound } from 'lucide-react';
+import { Check, ChevronDown, Circle, MapPin, Scale, UserRound } from 'lucide-react';
+import { useState } from 'react';
 import type { RecyclingStage } from '@workspace/api-client-react';
 
 function formatDate(value: string) {
@@ -8,6 +9,7 @@ function formatDate(value: string) {
 }
 
 export function TraceTimeline({ stages }: { stages: RecyclingStage[] }) {
+  const [openStage, setOpenStage] = useState<number | null>(stages.at(-1)?.stageNumber ?? null);
   return (
     <div className="relative mt-6">
       <div className="absolute bottom-7 left-[17px] top-7 w-px bg-[hsl(var(--secondary))]" aria-hidden="true" />
@@ -19,11 +21,13 @@ export function TraceTimeline({ stages }: { stages: RecyclingStage[] }) {
             </div>
             <div className="min-w-0 flex-1 rounded-[14px] border border-border bg-[hsl(var(--background)/.55)] p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
+                <button className="flex min-w-0 flex-1 items-start justify-between gap-3 text-left" onClick={() => setOpenStage(openStage === stage.stageNumber ? null : stage.stageNumber)} aria-expanded={openStage === stage.stageNumber} data-testid={`button-stage-${stage.stageNumber}`}>
+                <div className="min-w-0">
                   <p className="eyebrow">단계 {String(stage.stageNumber).padStart(2, '0')}</p>
                   <h3 className="mt-1 text-[16px] font-bold tracking-[-.03em]">{stage.stageName}</h3>
                 </div>
-                <time className="mono text-[11px] text-muted-foreground">{formatDate(stage.date)}</time>
+                <span className="flex shrink-0 items-center gap-2"><time className="mono text-[11px] text-muted-foreground">{formatDate(stage.date)}</time><ChevronDown size={15} className={`transition-transform ${openStage === stage.stageNumber ? 'rotate-180' : ''}`} /></span>
+                </button>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground"><MapPin size={13} /> <span className="truncate">{stage.location}</span></div>
@@ -31,7 +35,7 @@ export function TraceTimeline({ stages }: { stages: RecyclingStage[] }) {
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground"><UserRound size={13} /> <span className="truncate">{stage.operator}</span></div>
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground"><Circle size={11} /> <span className="mono truncate">{stage.batchNo}</span></div>
               </div>
-              {stage.note && <p className="mt-3 border-t border-border pt-3 text-xs leading-5 text-muted-foreground">{stage.note}</p>}
+              {openStage === stage.stageNumber && <div className="mt-3 border-t border-border pt-3 text-xs leading-5 text-muted-foreground"><p>{stage.note}</p><p className="mt-2 text-[11px] text-foreground/60">상태 · {stage.stageNumber === stages.length ? '최종 확인' : '기록 확인'}</p></div>}
             </div>
           </article>
         ))}

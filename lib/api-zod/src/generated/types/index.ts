@@ -10,5 +10,7 @@ export * from './errorResponse';
 export * from './healthStatus';
 export * from './recyclingProduct';
 export * from './recyclingProductSummary';
+export * from './recyclingProductSummaryVerificationStatus';
+export * from './recyclingProductVerificationStatus';
 export * from './recyclingStage';
 export * from './recyclingSummary';

@@ -8,6 +8,9 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import Home from '@/pages/home';
 import ProductDetail from '@/pages/product-detail';
 import NotFound from '@/pages/not-found';
+import Trace from '@/pages/trace';
+import Verify from '@/pages/verify';
+import InfoPage from '@/pages/info';
 
 const queryClient = new QueryClient();
 
@@ -17,7 +20,7 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
 }
 
 function Router() {
-  return <RoutedErrorBoundary><AppShell><Switch><Route path="/" component={Home} /><Route path="/product/:qrCode" component={ProductDetail} /><Route component={NotFound} /></Switch></AppShell></RoutedErrorBoundary>;
+  return <RoutedErrorBoundary><AppShell><Switch><Route path="/" component={Home} /><Route path="/trace" component={Trace} /><Route path="/verify" component={Verify} /><Route path="/info" component={InfoPage} /><Route path="/product/:qrCode" component={ProductDetail} /><Route component={NotFound} /></Switch></AppShell></RoutedErrorBoundary>;
 }
 
 function App() {

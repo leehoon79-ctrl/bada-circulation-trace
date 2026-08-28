@@ -5,6 +5,7 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+import type { RecyclingProductVerificationStatus } from './recyclingProductVerificationStatus';
 import type { RecyclingStage } from './recyclingStage';
 
 export interface RecyclingProduct {
@@ -14,12 +15,21 @@ export interface RecyclingProduct {
   material: string;
   sourceType: string;
   sourceRegion: string;
+  productLot: string;
+  materialBatch: string;
   initialWeightKg: number;
   finalWeightKg: number;
   recyclingRate: number;
   verified: boolean;
+  verificationStatus: RecyclingProductVerificationStatus;
   verifiedAt: string;
   verificationAgency: string;
+  verificationMessage: string;
+  missingItems: string[];
+  /** @nullable */
+  anomalyStage: string | null;
+  /** @nullable */
+  anomalyMessage: string | null;
   esgCertifications: string[];
   stages: RecyclingStage[];
 }

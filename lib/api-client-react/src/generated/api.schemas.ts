@@ -9,11 +9,23 @@ export interface HealthStatus {
   status: string;
 }
 
+export type RecyclingProductSummaryVerificationStatus = typeof RecyclingProductSummaryVerificationStatus[keyof typeof RecyclingProductSummaryVerificationStatus];
+
+
+export const RecyclingProductSummaryVerificationStatus = {
+  verified: 'verified',
+  hold: 'hold',
+  unverified: 'unverified',
+} as const;
+
 export interface RecyclingProductSummary {
   id: number;
   qrCode: string;
   productName: string;
   material: string;
+  productLot: string;
+  materialBatch: string;
+  verificationStatus: RecyclingProductSummaryVerificationStatus;
   finalWeightKg: number;
   recyclingRate: number;
   verified: boolean;
@@ -32,6 +44,15 @@ export interface RecyclingStage {
   note: string;
 }
 
+export type RecyclingProductVerificationStatus = typeof RecyclingProductVerificationStatus[keyof typeof RecyclingProductVerificationStatus];
+
+
+export const RecyclingProductVerificationStatus = {
+  verified: 'verified',
+  hold: 'hold',
+  unverified: 'unverified',
+} as const;
+
 export interface RecyclingProduct {
   id: number;
   qrCode: string;
@@ -39,12 +60,21 @@ export interface RecyclingProduct {
   material: string;
   sourceType: string;
   sourceRegion: string;
+  productLot: string;
+  materialBatch: string;
   initialWeightKg: number;
   finalWeightKg: number;
   recyclingRate: number;
   verified: boolean;
+  verificationStatus: RecyclingProductVerificationStatus;
   verifiedAt: string;
   verificationAgency: string;
+  verificationMessage: string;
+  missingItems: string[];
+  /** @nullable */
+  anomalyStage: string | null;
+  /** @nullable */
+  anomalyMessage: string | null;
   esgCertifications: string[];
   stages: RecyclingStage[];
 }
