@@ -1,0 +1,6 @@
+{
+  "name": "바다 순환",
+  "description": "폐어구 수거부터 선별, 세척, 재활용 원료 및 최종 제품까지의 전주기 순환 이력을 QR코드로 투명하게 추적·검증하는 시스템",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
